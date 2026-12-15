@@ -25,6 +25,7 @@ import {
   Tags,
   X,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import {
   authenticateWithPasskey,
   getCurrentSession,
@@ -124,6 +125,50 @@ export type AppView =
   | "relatorio-insumos"
   | "relatorio-vendas"
   | "settings";
+
+type NavigationGroup = {
+  label: string;
+  items: {
+    label: string;
+    view: Exclude<AppView, "home" | "produto-form" | "settings">;
+    icon: LucideIcon;
+  }[];
+};
+
+const navigationGroups = {
+  operacoes: {
+    label: "Operações",
+    items: [
+      { label: "Compras", view: "compras", icon: Truck },
+      { label: "Produção", view: "producao", icon: Factory },
+      { label: "Vendas", view: "vendas", icon: ShoppingCart },
+    ],
+  },
+  produtos: {
+    label: "Produtos",
+    items: [
+      { label: "Produtos e fichas técnicas", view: "produtos", icon: Boxes },
+      { label: "Categorias de produtos", view: "categorias-produtos", icon: Tags },
+    ],
+  },
+  cadastros: {
+    label: "Cadastros",
+    items: [
+      { label: "Insumos", view: "insumos", icon: Package },
+      { label: "Categorias de insumo", view: "categorias-insumo", icon: Tags },
+      { label: "Canais de venda", view: "canais", icon: Store },
+      { label: "Fornecedores", view: "fornecedores", icon: Truck },
+    ],
+  },
+  relatorios: {
+    label: "Relatórios",
+    items: [
+      { label: "Variação de ficha", view: "relatorio-fichas", icon: ChartNoAxesCombined },
+      { label: "Variação de insumo", view: "relatorio-insumos", icon: ChartNoAxesCombined },
+      { label: "Vendas", view: "relatorio-vendas", icon: ChartNoAxesCombined },
+    ],
+  },
+} satisfies Record<string, NavigationGroup>;
 
 export function LoginScreen({
   initialView = "home",
@@ -772,149 +817,29 @@ function AuthenticatedApp({
               </SidebarButton>
             </SidebarGroup>
 
-            <SidebarGroup label="Cadastros">
-              <SidebarButton
-                label="Insumos"
-                expanded={true}
-                active={activeView === "insumos"}
-                onClick={() => {
-                  setActiveView("insumos");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <Package aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-              <SidebarButton
-                label="Categorias de insumo"
-                expanded={true}
-                active={activeView === "categorias-insumo"}
-                onClick={() => {
-                  setActiveView("categorias-insumo");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <Tags aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-              <SidebarButton
-                label="Canais de venda"
-                expanded={true}
-                active={activeView === "canais"}
-                onClick={() => {
-                  setActiveView("canais");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <Store aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-              <SidebarButton
-                label="Fornecedores"
-                expanded={true}
-                active={activeView === "fornecedores"}
-                onClick={() => {
-                  setActiveView("fornecedores");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <Truck aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-            </SidebarGroup>
-
-            <SidebarGroup label="Produtos">
-              <SidebarButton
-                label="Produtos e fichas técnicas"
-                expanded={true}
-                active={activeView === "produtos"}
-                onClick={() => {
-                  setActiveView("produtos");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <Boxes aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-              <SidebarButton
-                label="Categorias de produtos"
-                expanded={true}
-                active={activeView === "categorias-produtos"}
-                onClick={() => {
-                  setActiveView("categorias-produtos");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <Tags aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-            </SidebarGroup>
-
-            <SidebarGroup label="Operações">
-              <SidebarButton
-                label="Compras"
-                expanded={true}
-                active={activeView === "compras"}
-                onClick={() => {
-                  setActiveView("compras");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <Truck aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-              <SidebarButton
-                label="Produção"
-                expanded={true}
-                active={activeView === "producao"}
-                onClick={() => {
-                  setActiveView("producao");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <Factory aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-              <SidebarButton
-                label="Vendas"
-                expanded={true}
-                active={activeView === "vendas"}
-                onClick={() => {
-                  setActiveView("vendas");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <ShoppingCart aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-            </SidebarGroup>
-
-            <SidebarGroup label="Relatórios">
-              <SidebarButton
-                label="Variação de ficha"
-                expanded={true}
-                active={activeView === "relatorio-fichas"}
-                onClick={() => {
-                  setActiveView("relatorio-fichas");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <ChartNoAxesCombined aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-              <SidebarButton
-                label="Variação de insumo"
-                expanded={true}
-                active={activeView === "relatorio-insumos"}
-                onClick={() => {
-                  setActiveView("relatorio-insumos");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <ChartNoAxesCombined aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-              <SidebarButton
-                label="Vendas"
-                expanded={true}
-                active={activeView === "relatorio-vendas"}
-                onClick={() => {
-                  setActiveView("relatorio-vendas");
-                  setSidebarExpanded(false);
-                }}
-              >
-                <ChartNoAxesCombined aria-hidden="true" className="h-5 w-5 shrink-0" />
-              </SidebarButton>
-            </SidebarGroup>
+            {[
+              navigationGroups.cadastros,
+              navigationGroups.produtos,
+              navigationGroups.operacoes,
+              navigationGroups.relatorios,
+            ].map((group) => (
+              <SidebarGroup key={group.label} label={group.label}>
+                {group.items.map(({ label, view, icon: Icon }) => (
+                  <SidebarButton
+                    key={view}
+                    label={label}
+                    expanded={true}
+                    active={activeView === view}
+                    onClick={() => {
+                      setActiveView(view);
+                      setSidebarExpanded(false);
+                    }}
+                  >
+                    <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
+                  </SidebarButton>
+                ))}
+              </SidebarGroup>
+            ))}
 
             <SidebarGroup label="Conta">
               <SidebarButton
@@ -1006,21 +931,47 @@ function AuthenticatedApp({
         )}
 
         {activeView === "home" ? (
-          <section className="rounded-2xl border border-hetu-green/10 bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="font-serif text-xl text-hetu-green">
-              Bem-vinda à Hetu
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-hetu-text/70">
-              Seu acesso está ativo. Use o menu para organizar cadastros,
-              produtos, produção e vendas.
-            </p>
+          <div className="space-y-6">
+            <section>
+              <h2 className="font-serif text-xl text-hetu-green">
+                Bem-vinda à Hetu
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-hetu-text/70">
+                Escolha uma opção para acessar suas atividades.
+              </p>
+            </section>
+            <nav aria-label="Atalhos da visão geral" className="grid gap-4 lg:grid-cols-2">
+              {Object.values(navigationGroups).map((group) => (
+                <section
+                  key={group.label}
+                  className="overflow-hidden rounded-2xl border border-hetu-green/10 bg-white shadow-sm"
+                >
+                  <h3 className="border-l-4 border-hetu-gold bg-hetu-green px-5 py-4 font-serif text-lg text-white">
+                    {group.label}
+                  </h3>
+                  <div className="grid gap-1 p-3">
+                    {group.items.map(({ label, view, icon: Icon }) => (
+                      <button
+                        key={view}
+                        type="button"
+                        onClick={() => setActiveView(view)}
+                        className="flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium text-hetu-green transition hover:bg-hetu-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hetu-gold"
+                      >
+                        <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-hetu-gold" />
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </nav>
             {isStandalone === false && (
-              <p className="mt-4 text-xs leading-5 text-hetu-text/60">
+              <p className="text-xs leading-5 text-hetu-text/60">
                 Você pode instalar o Hetu pelo menu do navegador para acessá-lo
                 como aplicativo.
               </p>
             )}
-          </section>
+          </div>
         ) : activeView === "insumos" ? (
           <InsumosScreen
             accessToken={accessToken}
